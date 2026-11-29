@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ILC 2050 – Leo's Interactive Visual Cell Explorer</title>
+  <title>ILC 2050 – Screen 3: Leo’s Tablet View (Interactive Visual Cell Explorer)</title>
   <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: Arial, Helvetica, sans-serif;
       background-color: #eef2f6;
       color: #111827;
-      margin: 0;
-      padding: 20px;
+      padding: 18px;
       font-size: 16px;
       line-height: 1.5;
     }
@@ -41,7 +41,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      font-size: 14px;
+      font-size: 13px;
     }
     .gov-group {
       display: flex;
@@ -57,10 +57,9 @@
       border-radius: 20px;
       cursor: pointer;
       font-weight: bold;
+      font-size: 13px;
     }
-    .pill-btn:hover {
-      background-color: #1d7874;
-    }
+    .pill-btn:hover { background-color: #1d7874; }
     .ephemeral-badge {
       background-color: #065f46;
       border: 1px solid #34d399;
@@ -77,6 +76,7 @@
       border-radius: 20px;
       font-weight: bold;
       cursor: pointer;
+      font-size: 13px;
     }
     .lesson-header {
       background-color: #ffffff;
@@ -89,12 +89,11 @@
       gap: 10px;
     }
     .lesson-header h1 {
-      margin: 0 0 4px 0;
-      font-size: 20px;
+      font-size: 19px;
       color: #1a2b49;
+      margin-bottom: 4px;
     }
     .lesson-header p {
-      margin: 0;
       font-size: 14px;
       color: #4b5563;
     }
@@ -108,6 +107,7 @@
       display: flex;
       align-items: center;
       gap: 10px;
+      font-size: 14px;
     }
     .content-body {
       padding: 18px;
@@ -130,8 +130,7 @@
       gap: 8px;
     }
     .card-header h2 {
-      margin: 0;
-      font-size: 18px;
+      font-size: 17px;
       color: #2b4c7e;
     }
     .speak-btn {
@@ -142,12 +141,15 @@
       border-radius: 6px;
       cursor: pointer;
       font-weight: bold;
+      font-size: 13px;
     }
+    .speak-btn:hover { background-color: #1a2b49; }
     .guiding-q {
       background-color: #f1f5f9;
       border-left: 4px solid #1d7874;
       padding: 10px 12px;
       margin-bottom: 14px;
+      font-size: 14px;
     }
     .cell-stage {
       display: flex;
@@ -165,16 +167,12 @@
       flex: 1 1 180px;
     }
     .cell-box h3 {
-      margin: 0 0 6px 0;
-      font-size: 15px;
+      margin-bottom: 6px;
+      font-size: 14px;
       color: #1a2b49;
     }
-    .organelle {
-      cursor: pointer;
-    }
-    .organelle:hover {
-      opacity: 0.85;
-    }
+    .organelle { cursor: pointer; }
+    .organelle:hover { opacity: 0.85; }
     .organelle.selected {
       stroke: #f59e0b !important;
       stroke-width: 4px !important;
@@ -206,8 +204,8 @@
       padding: 12px;
     }
     .info-drawer h4 {
-      margin: 0 0 6px 0;
       color: #1a2b49;
+      font-size: 16px;
     }
     .progress-bar {
       width: 100%;
@@ -220,540 +218,3 @@
     .progress-fill {
       height: 100%;
       background-color: #1d7874;
-      width: 33%;
-    }
-    .option-btn {
-      display: block;
-      width: 100%;
-      text-align: left;
-      background-color: #f8fafc;
-      border: 2px solid #cbd5e1;
-      border-radius: 8px;
-      padding: 10px 12px;
-      margin-bottom: 8px;
-      cursor: pointer;
-      font-size: 15px;
-    }
-    .option-btn.selected {
-      border-color: #1a2b49;
-      background-color: #e0e7ff;
-      font-weight: bold;
-    }
-    .option-btn.correct {
-      border-color: #10b981;
-      background-color: #d1fae5;
-    }
-    .option-btn.incorrect {
-      border-color: #ef4444;
-      background-color: #fee2e2;
-    }
-    .action-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 10px;
-    }
-    .primary-btn {
-      background-color: #1d7874;
-      color: #ffffff;
-      border: none;
-      padding: 9px 14px;
-      border-radius: 6px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-    .secondary-btn {
-      background-color: #e2e8f0;
-      color: #1a2b49;
-      border: 1px solid #cbd5e1;
-      padding: 8px 12px;
-      border-radius: 6px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-    .feedback-box {
-      margin-top: 12px;
-      padding: 10px;
-      border-radius: 6px;
-      display: none;
-    }
-    .footer-bar {
-      background-color: #e2e8f0;
-      padding: 12px 18px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
-    .modal-backdrop {
-      position: fixed;
-      top: 0; left: 0; right: 0; bottom: 0;
-      background-color: rgba(15, 23, 42, 0.7);
-      display: none;
-      justify-content: center;
-      align-items: center;
-      padding: 16px;
-      z-index: 100;
-    }
-    .modal-card {
-      background-color: #ffffff;
-      max-width: 460px;
-      width: 100%;
-      border-radius: 12px;
-      padding: 20px;
-    }
-    .modal-card textarea, .modal-card select {
-      width: 100%;
-      padding: 8px;
-      margin: 8px 0;
-      border: 1px solid #cbd5e1;
-      border-radius: 6px;
-    }
-  </style>
-</head>
-<body>
-
-<div class="tablet-frame">
-  <div class="tablet-screen">
-
-    <div class="gov-bar">
-      <div class="gov-group">
-        <button class="pill-btn" id="langBtn" onclick="toggleLanguage()">Idioma: Español (Bilingüe)</button>
-        <button class="pill-btn" id="fontBtn" onclick="toggleFontSize()">Aa Texto: Normal</button>
-        <button class="pill-btn" id="speedBtn" onclick="cycleSpeed()">Velocidad Audio: 1.0x</button>
-      </div>
-      <div class="gov-group">
-        <span class="ephemeral-badge">Memoria Efímera: <span id="secCounter">10</span>s • Sin Grabación</span>
-        <button class="lundy-btn" onclick="openModal('lundyModal')">Ticket Lundy</button>
-      </div>
-    </div>
-
-    <div class="lesson-header">
-      <div>
-        <h1>CIENCIAS • LAS CÉLULAS (Actividad 1 de 2: Explorador Visual)</h1>
-        <p>Sincronizado con el Estudio UDL 2050 • Perfil: Leo (Español + Apoyo Dislexia/TDAH)</p>
-      </div>
-      <div class="timer-box">
-        <span>Sprint Teórico: 08:30 / 20:00</span>
-        <button class="secondary-btn" onclick="openModal('screenDownModal')">Vista Pausa 20:00</button>
-      </div>
-    </div>
-
-    <div class="content-body">
-
-      <div class="card">
-        <div class="card-header">
-          <h2>1. Explorador Visual de la Célula (Toca una parte)</h2>
-          <button class="speak-btn" onclick="speakGuidingQuestion()">Escuchar</button>
-        </div>
-
-        <div class="guiding-q">
-          <strong>Pregunta guía: ¿Qué es una célula?</strong><br>
-          <span><strong>Español:</strong> La célula es la unidad básica de la vida. Todos los seres vivos están formados por células.</span><br>
-          <span style="color:#4b5563;"><strong>English:</strong> A cell is the basic unit of life. All living things are made up of cells.</span>
-        </div>
-
-        <div class="cell-stage">
-          <div class="cell-box">
-            <h3>Célula Animal (Animal Cell)</h3>
-            <svg width="200" height="180" viewBox="0 0 220 200">
-              <path class="organelle" data-key="membrane" d="M40,45 C75,15 155,20 185,60 C210,95 195,155 155,175 C110,195 45,180 28,140 C12,100 15,65 40,45 Z" fill="#bfdbfe" stroke="#2563eb" stroke-width="5"/>
-              <path class="organelle" data-key="cytoplasm" d="M46,51 C78,24 150,28 178,64 C200,95 186,149 150,167 C109,185 50,171 35,135 C21,99 24,69 46,51 Z" fill="#dbeafe"/>
-              <circle class="organelle" data-key="nucleus" cx="105" cy="98" r="28" fill="#7c3aed" stroke="#4c1d95" stroke-width="2"/>
-              <circle cx="105" cy="98" r="10" fill="#ddd6fe"/>
-              <ellipse class="organelle" data-key="mitochondria" cx="65" cy="135" rx="16" ry="8" transform="rotate(-25 65 135)" fill="#f97316" stroke="#9a3412" stroke-width="1.5"/>
-              <ellipse class="organelle" data-key="mitochondria" cx="152" cy="122" rx="16" ry="8" transform="rotate(30 152 122)" fill="#f97316" stroke="#9a3412" stroke-width="1.5"/>
-            </svg>
-          </div>
-
-          <div class="cell-box">
-            <h3>Célula Vegetal (Plant Cell)</h3>
-            <svg width="200" height="180" viewBox="0 0 220 200">
-              <rect class="organelle" data-key="cellwall" x="22" y="18" width="176" height="164" rx="22" fill="#86efac" stroke="#15803d" stroke-width="6"/>
-              <rect class="organelle" data-key="membrane" x="31" y="27" width="158" height="146" rx="16" fill="#dcfce7" stroke="#16a34a" stroke-width="3"/>
-              <path class="organelle" data-key="vacuole" d="M88,45 C125,40 165,55 168,95 C170,135 145,155 110,152 C82,149 75,120 78,88 C80,62 72,48 88,45 Z" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/>
-              <circle class="organelle" data-key="nucleus" cx="56" cy="70" r="19" fill="#7c3aed" stroke="#4c1d95" stroke-width="2"/>
-              <ellipse class="organelle" data-key="chloroplast" cx="56" cy="125" rx="14" ry="8" fill="#16a34a" stroke="#14532d" stroke-width="1.5"/>
-              <ellipse class="organelle" data-key="chloroplast" cx="145" cy="42" rx="14" ry="8" fill="#16a34a" stroke="#14532d" stroke-width="1.5"/>
-              <ellipse class="organelle" data-key="mitochondria" cx="62" cy="152" rx="13" ry="7" fill="#f97316" stroke="#9a3412" stroke-width="1.5"/>
-            </svg>
-          </div>
-        </div>
-
-        <div class="vocab-pills" id="vocabPills"></div>
-
-        <div class="info-drawer">
-          <div style="display:flex; justify-content:space-between; align-items:center;">
-            <h4 id="orgTitle">Núcleo / Nucleus</h4>
-            <button class="speak-btn" onclick="speakSelectedOrganelle()">Escuchar parte</button>
-          </div>
-          <p id="orgDesc" style="margin:6px 0;"><strong>Español:</strong> Controla las actividades de la célula y guarda el ADN.<br><strong>English:</strong> Controls cell activities and holds DNA.</p>
-          <p id="orgType" style="margin:0; font-size:14px; color:#1d7874; font-weight:bold;">Presente en: Célula Animal y Célula Vegetal</p>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-header">
-          <h2>2. Comprobación Rápida (Sin Presión)</h2>
-          <button class="speak-btn" onclick="speakQuestion()">Leer pregunta</button>
-        </div>
-
-        <div style="display:flex; justify-content:space-between; font-size:14px; font-weight:bold; color:#4b5563;">
-          <span id="qCounter">Pregunta 1 de 3</span>
-          <span id="qPercent">33%</span>
-        </div>
-        <div class="progress-bar">
-          <div class="progress-fill" id="progressFill"></div>
-        </div>
-
-        <p id="questionText" style="font-weight:bold; margin-bottom:12px;">¿Qué es una célula? (What is a cell?)</p>
-
-        <div id="optionsContainer"></div>
-
-        <div class="action-row">
-          <button class="primary-btn" onclick="checkAnswer()">Comprobar respuesta</button>
-          <button class="secondary-btn" onclick="simulateVoiceAnswer()">Responder hablando en español</button>
-          <button class="secondary-btn" id="nextQBtn" style="display:none;" onclick="nextQuestion()">Siguiente →</button>
-        </div>
-
-        <div class="feedback-box" id="feedbackBox"></div>
-
-        <hr style="margin:18px 0; border:none; border-top:1px solid #cbd5e1;">
-
-        <div style="background:#f1f5f9; padding:12px; border-radius:8px;">
-          <strong style="color:#1a2b49;">Seña del Estudio (Reciprocidad Comunicativa):</strong>
-          <p style="font-size:14px; margin:4px 0 0 0;">Practica con tus compañeros la seña para <strong>"Célula / Cell"</strong> (forma una "C" con tu mano dominante y muévela suavemente hacia adelante). Todos aprendemos juntos.</p>
-        </div>
-      </div>
-
-    </div>
-
-    <div class="footer-bar">
-      <button class="secondary-btn" onclick="openModal('breakModal')">Pausa de movimiento disponible (2 min)</button>
-      <span style="color:#1a2b49; font-weight:bold;">"Puedes tomarte tu tiempo. Aprender es un proceso."</span>
-    </div>
-
-  </div>
-</div>
-
-<div class="modal-backdrop" id="breakModal">
-  <div class="modal-card">
-    <h3>Pausa de Movimiento (2 Minutos)</h3>
-    <p>Tu temporizador de aprendizaje está en pausa. Ponte de pie, estira los brazos hacia arriba durante 10 segundos y respira profundamente tres veces antes de continuar.</p>
-    <div style="margin-top:14px; text-align:right;">
-      <button class="primary-btn" onclick="closeModal('breakModal')">Continuar cuando esté listo</button>
-    </div>
-  </div>
-</div>
-
-<div class="modal-backdrop" id="lundyModal">
-  <div class="modal-card">
-    <h3>Ticket de Influencia Lundy (Voz Estudiantil)</h3>
-    <p style="font-size:14px; color:#4b5563;">¿Encontraste una traducción confusa, sobrecarga sensorial o un error en la lección? Tu reporte va directamente al Comité de Ética y Educadores del Estudio.</p>
-    <select>
-      <option>Traducción en español poco clara</option>
-      <option>Demasiado texto / sobrecarga visual</option>
-      <option>El audio va muy rápido o muy lento</option>
-      <option>Sugerencia para el estudio</option>
-    </select>
-    <textarea rows="3" placeholder="Escribe o dicta tu comentario aquí..."></textarea>
-    <div style="display:flex; justify-content:flex-end; gap:8px;">
-      <button class="secondary-btn" onclick="closeModal('lundyModal')">Cancelar</button>
-      <button class="primary-btn" onclick="submitLundy()">Enviar Ticket</button>
-    </div>
-  </div>
-</div>
-
-<div class="modal-backdrop" id="screenDownModal">
-  <div class="modal-card">
-    <h3>Transición Sin Pantallas (20:00 Completado)</h3>
-    <p>El sprint teórico de 20 minutos ha terminado. Las tabletas entran en modo reposo para comenzar la <strong>investigación práctica en equipo</strong>:</p>
-    <ul style="margin:10px 0 14px 20px; font-size:14px;">
-      <li>Construye un modelo 3D de célula vegetal o animal con materiales táctiles.</li>
-      <li>Explica 3 estructuras en español o lenguaje de señas a tu grupo y docente.</li>
-    </ul>
-    <div style="text-align:right;">
-      <button class="primary-btn" onclick="closeModal('screenDownModal')">Volver a la vista previa</button>
-    </div>
-  </div>
-</div>
-
-<script>
-  var organelles = {
-    nucleus: {
-      esTitle: "Núcleo",
-      enTitle: "Nucleus",
-      esDesc: "Controla las actividades de la célula y guarda el ADN.",
-      enDesc: "Controls cell activities and holds DNA.",
-      type: "Presente en: Célula Animal y Célula Vegetal (Both)"
-    },
-    membrane: {
-      esTitle: "Membrana celular",
-      enTitle: "Cell membrane",
-      esDesc: "Capa flexible que controla lo que entra y sale de la célula.",
-      enDesc: "Flexible outer boundary that controls what enters and leaves the cell.",
-      type: "Presente en: Célula Animal y Célula Vegetal (Both)"
-    },
-    cytoplasm: {
-      esTitle: "Citoplasma",
-      enTitle: "Cytoplasm",
-      esDesc: "Líquido gelatinoso que llena la célula y sostiene sus partes.",
-      enDesc: "Jelly-like fluid that fills the cell and holds structures in place.",
-      type: "Presente en: Célula Animal y Célula Vegetal (Both)"
-    },
-    mitochondria: {
-      esTitle: "Mitocondrias",
-      enTitle: "Mitochondria",
-      esDesc: "Produce la energía que la célula necesita para funcionar.",
-      enDesc: "Produces energy so the cell can do its work.",
-      type: "Presente en: Célula Animal y Célula Vegetal (Both)"
-    },
-    cellwall: {
-      esTitle: "Pared celular",
-      enTitle: "Cell wall",
-      esDesc: "Capa exterior rígida que da forma y soporte a las plantas.",
-      enDesc: "Rigid outer layer that gives plant cells shape and support.",
-      type: "Solo en: Célula Vegetal (Plant cell only)"
-    },
-    chloroplast: {
-      esTitle: "Cloroplasto",
-      enTitle: "Chloroplast",
-      esDesc: "Usa la luz del sol para producir alimento para la planta.",
-      enDesc: "Uses sunlight to make food for the plant.",
-      type: "Solo en: Célula Vegetal (Plant cell only)"
-    },
-    vacuole: {
-      esTitle: "Vacuola central",
-      enTitle: "Large central vacuole",
-      esDesc: "Almacena agua y nutrientes para mantener firme a la planta.",
-      enDesc: "Stores water and nutrients for the cell.",
-      type: "Grande en: Célula Vegetal (Large in plant cell)"
-    }
-  };
-
-  var questions = [
-    {
-      qEs: "¿Qué es una célula?",
-      qEn: "What is a cell?",
-      options: [
-        "La unidad básica de la vida (The basic unit of life)",
-        "Un tipo de alimento (A type of food)",
-        "Un órgano del cuerpo (An organ of the body)"
-      ],
-      correct: 0,
-      fbCorrect: "¡Excelente! La célula es la unidad básica que forma todos los seres vivos.",
-      fbWrong: "Casi. Recuerda: todos los seres vivos están formados por células, la unidad básica de la vida."
-    },
-    {
-      qEs: "¿Qué parte produce energía para la célula?",
-      qEn: "Which part produces energy for the cell?",
-      options: [
-        "La pared celular (Cell wall)",
-        "Las mitocondrias (Mitochondria)",
-        "La vacuola (Vacuole)"
-      ],
-      correct: 1,
-      fbCorrect: "¡Muy bien! Las mitocondrias producen energía para que la célula funcione.",
-      fbWrong: "Intenta de nuevo: busca la estructura naranja llamada Mitocondrias."
-    },
-    {
-      qEs: "¿Qué estructura tiene una célula vegetal que NO tiene una célula animal?",
-      qEn: "Which structure does a plant cell have that an animal cell does NOT have?",
-      options: [
-        "Núcleo (Nucleus)",
-        "Citoplasma (Cytoplasm)",
-        "Cloroplasto y pared celular (Chloroplast and cell wall)"
-      ],
-      correct: 2,
-      fbCorrect: "¡Fantástico! Las células vegetales tienen cloroplastos y pared celular.",
-      fbWrong: "Revisa el diagrama de la derecha: la célula vegetal tiene pared celular y cloroplastos."
-    }
-  ];
-
-  var selectedOrgKey = "nucleus";
-  var currentQ = 0;
-  var selectedOption = null;
-  var langMode = "es";
-  var speechRate = 1.0;
-
-  var pillContainer = document.getElementById("vocabPills");
-  var keys = Object.keys(organelles);
-  for (var i = 0; i < keys.length; i++) {
-    (function(key) {
-      var btn = document.createElement("button");
-      btn.className = "vocab-pill" + (key === selectedOrgKey ? " active" : "");
-      btn.textContent = organelles[key].esTitle + " / " + organelles[key].enTitle;
-      btn.setAttribute("data-key", key);
-      btn.onclick = function() { selectOrganelle(key); };
-      pillContainer.appendChild(btn);
-    })(keys[i]);
-  }
-
-  var shapes = document.querySelectorAll(".organelle");
-  for (var j = 0; j < shapes.length; j++) {
-    shapes[j].addEventListener("click", function() {
-      selectOrganelle(this.getAttribute("data-key"));
-    });
-  }
-
-  function selectOrganelle(key) {
-    selectedOrgKey = key;
-    var item = organelles[key];
-    document.getElementById("orgTitle").textContent = item.esTitle + " / " + item.enTitle;
-    document.getElementById("orgDesc").innerHTML = "<strong>Español:</strong> " + item.esDesc + "<br><strong>English:</strong> " + item.enDesc;
-    document.getElementById("orgType").textContent = item.type;
-
-    var pills = document.querySelectorAll(".vocab-pill");
-    for (var i = 0; i < pills.length; i++) {
-      if (pills[i].getAttribute("data-key") === key) {
-        pills[i].classList.add("active");
-      } else {
-        pills[i].classList.remove("active");
-      }
-    }
-    var orgs = document.querySelectorAll(".organelle");
-    for (var j = 0; j < orgs.length; j++) {
-      if (orgs[j].getAttribute("data-key") === key) {
-        orgs[j].classList.add("selected");
-      } else {
-        orgs[j].classList.remove("selected");
-      }
-    }
-  }
-
-  function renderQuestion() {
-    var q = questions[currentQ];
-    selectedOption = null;
-    document.getElementById("qCounter").textContent = "Pregunta " + (currentQ + 1) + " de " + questions.length;
-    var pct = Math.round(((currentQ + 1) / questions.length) * 100);
-    document.getElementById("qPercent").textContent = pct + "%";
-    document.getElementById("progressFill").style.width = pct + "%";
-    document.getElementById("questionText").textContent = langMode === "es" ? (q.qEs + " (" + q.qEn + ")") : (q.qEn + " (" + q.qEs + ")");
-
-    var box = document.getElementById("optionsContainer");
-    box.innerHTML = "";
-    for (var i = 0; i < q.options.length; i++) {
-      (function(idx) {
-        var btn = document.createElement("button");
-        btn.className = "option-btn";
-        btn.textContent = q.options[idx];
-        btn.onclick = function() {
-          selectedOption = idx;
-          var allBtns = document.querySelectorAll(".option-btn");
-          for (var k = 0; k < allBtns.length; k++) {
-            allBtns[k].classList.remove("selected", "correct", "incorrect");
-            if (k === idx) allBtns[k].classList.add("selected");
-          }
-        };
-        box.appendChild(btn);
-      })(i);
-    }
-    document.getElementById("feedbackBox").style.display = "none";
-    document.getElementById("nextQBtn").style.display = "none";
-  }
-
-  function checkAnswer() {
-    var fb = document.getElementById("feedbackBox");
-    if (selectedOption === null) {
-      fb.style.display = "block";
-      fb.style.backgroundColor = "#fef3c7";
-      fb.textContent = "Por favor selecciona una opción o usa el micrófono para responder.";
-      return;
-    }
-    var q = questions[currentQ];
-    var buttons = document.querySelectorAll(".option-btn");
-    fb.style.display = "block";
-
-    if (selectedOption === q.correct) {
-      buttons[selectedOption].classList.add("correct");
-      fb.style.backgroundColor = "#d1fae5";
-      fb.textContent = q.fbCorrect;
-      if (currentQ < questions.length - 1) {
-        document.getElementById("nextQBtn").style.display = "inline-block";
-      }
-    } else {
-      buttons[selectedOption].classList.add("incorrect");
-      fb.style.backgroundColor = "#fee2e2";
-      fb.textContent = q.fbWrong;
-    }
-  }
-
-  function nextQuestion() {
-    if (currentQ < questions.length - 1) {
-      currentQ++;
-      renderQuestion();
-    }
-  }
-
-  function simulateVoiceAnswer() {
-    var fb = document.getElementById("feedbackBox");
-    fb.style.display = "block";
-    fb.style.backgroundColor = "#e0e7ff";
-    fb.textContent = "Escuchando en español (procesamiento local efímero de 10s)... ¡Respuesta oral registrada en tu portafolio!";
-  }
-
-  function speakText(text) {
-    if (!("speechSynthesis" in window)) return;
-    window.speechSynthesis.cancel();
-    var utter = new SpeechSynthesisUtterance(text);
-    utter.lang = "es-ES";
-    utter.rate = speechRate;
-    window.speechSynthesis.speak(utter);
-  }
-
-  function speakGuidingQuestion() {
-    speakText("La célula es la unidad básica de la vida. Todos los seres vivos están formados por células.");
-  }
-
-  function speakSelectedOrganelle() {
-    var item = organelles[selectedOrgKey];
-    speakText(item.esTitle + ". " + item.esDesc);
-  }
-
-  function speakQuestion() {
-    speakText(questions[currentQ].qEs);
-  }
-
-  function toggleLanguage() {
-    langMode = langMode === "es" ? "en" : "es";
-    document.getElementById("langBtn").textContent =
-      langMode === "es" ? "Idioma: Español (Bilingüe)" : "Language: English (Bilingual)";
-    renderQuestion();
-  }
-
-  function toggleFontSize() {
-    document.body.classList.toggle("large-text");
-    var isLarge = document.body.classList.contains("large-text");
-    document.getElementById("fontBtn").textContent = isLarge ? "Aa Texto: Grande" : "Aa Texto: Normal";
-  }
-
-  function cycleSpeed() {
-    speechRate = speechRate === 1.0 ? 0.75 : (speechRate === 0.75 ? 1.25 : 1.0);
-    document.getElementById("speedBtn").textContent = "Velocidad Audio: " + speechRate + "x";
-  }
-
-  function openModal(id) {
-    document.getElementById(id).style.display = "flex";
-  }
-
-  function closeModal(id) {
-    document.getElementById(id).style.display = "none";
-  }
-
-  function submitLundy() {
-    closeModal("lundyModal");
-    alert("Ticket Lundy enviado al Comité de Ética Estudiantil y Educadores del Estudio.");
-  }
-
-  var ephemSec = 10;
-  setInterval(function() {
-    ephemSec = ephemSec > 1 ? ephemSec - 1 : 10;
-    document.getElementById("secCounter").textContent = ephemSec;
-  }, 1000);
-
-  selectOrganelle("nucleus");
-  renderQuestion();
-</script>
-</body>
-</html>
