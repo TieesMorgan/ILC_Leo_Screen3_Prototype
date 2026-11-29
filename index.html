@@ -1,3 +1,12 @@
+Here is the updated standalone **`index.html`** file for **Screen 3: Leo’s Tablet View – Interactive Visual Cell Explorer**, featuring **Bilingual Spanish + English Audio Narration**.
+
+### What Was Updated in This File
+
+* **Bilingual Audio Narration (Spanish + English):** When **Mode: Bilingual (Español + English)** is active, clicking any audio button (`🔊 Listen (ES + EN)`, `🔊 Listen to Structure`, or `🔊 Read Question`) reads the **Spanish (`es-ES`)** text aloud first, followed immediately by the **English (`en-US`)** translation.
+* **English-First Walkthrough Controls:** The top ribbon, mode switcher, and interface labels default to clear English so reviewers can easily navigate the prototype, with a one-click toggle to switch between **Bilingual (Español + English)** and **English Only**.
+* **Clean Single-File Setup for GitHub:** Ready to paste directly into `index.html` in your `ILC_Leo_Screen3_Prototype` repository (make sure to select all and delete old text before pasting so there are no duplicate blocks).
+
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -218,3 +227,576 @@
     .progress-fill {
       height: 100%;
       background-color: #1d7874;
+      width: 33%;
+    }
+    .option-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background-color: #f8fafc;
+      border: 2px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .option-btn.selected {
+      border-color: #1a2b49;
+      background-color: #e0e7ff;
+      font-weight: bold;
+    }
+    .option-btn.correct {
+      border-color: #10b981;
+      background-color: #d1fae5;
+    }
+    .option-btn.incorrect {
+      border-color: #ef4444;
+      background-color: #fee2e2;
+    }
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .primary-btn {
+      background-color: #1d7874;
+      color: #ffffff;
+      border: none;
+      padding: 9px 14px;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .secondary-btn {
+      background-color: #e2e8f0;
+      color: #1a2b49;
+      border: 1px solid #cbd5e1;
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .feedback-box {
+      margin-top: 12px;
+      padding: 10px;
+      border-radius: 6px;
+      font-size: 14px;
+      display: none;
+    }
+    .footer-bar {
+      background-color: #e2e8f0;
+      padding: 12px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+    }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(15, 23, 42, 0.7);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-card {
+      background-color: #ffffff;
+      max-width: 460px;
+      width: 100%;
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .modal-card textarea, .modal-card select {
+      width: 100%;
+      padding: 8px;
+      margin: 8px 0;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="tablet-frame">
+  <div class="tablet-screen">
+
+    <!-- Top Governance & Accessibility Bar -->
+    <div class="gov-bar">
+      <div class="gov-group">
+        <button class="pill-btn" id="langBtn" onclick="toggleLanguage()">Mode: Bilingual (Español + English)</button>
+        <button class="pill-btn" id="fontBtn" onclick="toggleFontSize()">Aa Text Size: Normal</button>
+        <button class="pill-btn" id="speedBtn" onclick="cycleSpeed()">Audio Speed: 1.0x</button>
+      </div>
+      <div class="gov-group">
+        <span class="ephemeral-badge">Ephemeral Memory: <span id="secCounter">10</span>s • Zero Recording</span>
+        <button class="lundy-btn" onclick="openModal('lundyModal')">Lundy Influence Ticket</button>
+      </div>
+    </div>
+
+    <!-- Lesson Header & 20-Min Screen Cap Timer -->
+    <div class="lesson-header">
+      <div>
+        <h1>SCIENCE • CELLS / CIENCIAS • LAS CÉLULAS (Activity 1 of 2: Visual Explorer)</h1>
+        <p>Synced with 2050 UDL Competency Studio • Learner Profile: Leo (Bilingual Spanish/English + Dyslexia/ADHD Supports)</p>
+      </div>
+      <div class="timer-box">
+        <span>Theoretical Sprint: 08:30 / 20:00</span>
+        <button class="secondary-btn" onclick="openModal('screenDownModal')">Preview 20:00 Screen-Down</button>
+      </div>
+    </div>
+
+    <!-- Main Content Grid -->
+    <div class="content-body">
+
+      <!-- Left Card: Interactive Bilingual Cell Explorer -->
+      <div class="card">
+        <div class="card-header">
+          <h2>1. Interactive Visual Cell Explorer (Tap a Structure)</h2>
+          <button class="speak-btn" id="btnSpeakGuide" onclick="speakGuidingQuestion()">🔊 Listen (ES + EN)</button>
+        </div>
+
+        <div class="guiding-q" id="guidingBox">
+          <strong>Guiding Question / Pregunta guía: What is a cell? (¿Qué es una célula?)</strong><br>
+          <span><strong>Español:</strong> La célula es la unidad básica de la vida. Todos los seres vivos están formados por células.</span><br>
+          <span><strong>English:</strong> A cell is the basic unit of life. All living things are made up of cells.</span>
+        </div>
+
+        <div class="cell-stage">
+          <div class="cell-box">
+            <h3>Animal Cell (Célula Animal)</h3>
+            <svg width="200" height="180" viewBox="0 0 220 200">
+              <path class="organelle" data-key="membrane" d="M40,45 C75,15 155,20 185,60 C210,95 195,155 155,175 C110,195 45,180 28,140 C12,100 15,65 40,45 Z" fill="#bfdbfe" stroke="#2563eb" stroke-width="5"/>
+              <path class="organelle" data-key="cytoplasm" d="M46,51 C78,24 150,28 178,64 C200,95 186,149 150,167 C109,185 50,171 35,135 C21,99 24,69 46,51 Z" fill="#dbeafe"/>
+              <circle class="organelle" data-key="nucleus" cx="105" cy="98" r="28" fill="#7c3aed" stroke="#4c1d95" stroke-width="2"/>
+              <circle cx="105" cy="98" r="10" fill="#ddd6fe"/>
+              <ellipse class="organelle" data-key="mitochondria" cx="65" cy="135" rx="16" ry="8" transform="rotate(-25 65 135)" fill="#f97316" stroke="#9a3412" stroke-width="1.5"/>
+              <ellipse class="organelle" data-key="mitochondria" cx="152" cy="122" rx="16" ry="8" transform="rotate(30 152 122)" fill="#f97316" stroke="#9a3412" stroke-width="1.5"/>
+            </svg>
+          </div>
+
+          <div class="cell-box">
+            <h3>Plant Cell (Célula Vegetal)</h3>
+            <svg width="200" height="180" viewBox="0 0 220 200">
+              <rect class="organelle" data-key="cellwall" x="22" y="18" width="176" height="164" rx="22" fill="#86efac" stroke="#15803d" stroke-width="6"/>
+              <rect class="organelle" data-key="membrane" x="31" y="27" width="158" height="146" rx="16" fill="#dcfce7" stroke="#16a34a" stroke-width="3"/>
+              <path class="organelle" data-key="vacuole" d="M88,45 C125,40 165,55 168,95 C170,135 145,155 110,152 C82,149 75,120 78,88 C80,62 72,48 88,45 Z" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/>
+              <circle class="organelle" data-key="nucleus" cx="56" cy="70" r="19" fill="#7c3aed" stroke="#4c1d95" stroke-width="2"/>
+              <ellipse class="organelle" data-key="chloroplast" cx="56" cy="125" rx="14" ry="8" fill="#16a34a" stroke="#14532d" stroke-width="1.5"/>
+              <ellipse class="organelle" data-key="chloroplast" cx="145" cy="42" rx="14" ry="8" fill="#16a34a" stroke="#14532d" stroke-width="1.5"/>
+              <ellipse class="organelle" data-key="mitochondria" cx="62" cy="152" rx="13" ry="7" fill="#f97316" stroke="#9a3412" stroke-width="1.5"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="vocab-pills" id="vocabPills"></div>
+
+        <div class="info-drawer">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <h4 id="orgTitle">Núcleo / Nucleus</h4>
+            <button class="speak-btn" id="btnSpeakOrg" onclick="speakSelectedOrganelle()">🔊 Listen to Structure (ES + EN)</button>
+          </div>
+          <p id="orgDesc" style="margin:6px 0; font-size:14px;"><strong>Español:</strong> Controla las actividades de la célula y guarda el ADN.<br><strong>English:</strong> Controls cell activities and holds DNA.</p>
+          <p id="orgType" style="font-size:13px; color:#1d7874; font-weight:bold;">Found in: Both Animal and Plant Cells (Célula Animal y Vegetal)</p>
+        </div>
+      </div>
+
+      <!-- Right Card: Low-Stress Practice Check -->
+      <div class="card">
+        <div class="card-header">
+          <h2>2. Low-Stress Practice Check</h2>
+          <button class="speak-btn" id="btnSpeakQ" onclick="speakQuestion()">🔊 Read Question (ES + EN)</button>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; font-size:13px; font-weight:bold; color:#4b5563;">
+          <span id="qCounter">Question 1 of 3 (Pregunta 1 de 3)</span>
+          <span id="qPercent">33%</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <p id="questionText" style="font-weight:bold; margin-bottom:12px;">¿Qué es una célula? (What is a cell?)</p>
+
+        <div id="optionsContainer"></div>
+
+        <div class="action-row">
+          <button class="primary-btn" onclick="checkAnswer()">Check Answer (Comprobar)</button>
+          <button class="secondary-btn" onclick="simulateVoiceAnswer()">🎤 Speak Answer in Spanish</button>
+          <button class="secondary-btn" id="nextQBtn" style="display:none;" onclick="nextQuestion()">Next Question →</button>
+        </div>
+
+        <div class="feedback-box" id="feedbackBox"></div>
+
+        <hr style="margin:18px 0; border:none; border-top:1px solid #cbd5e1;">
+
+        <div style="background:#f1f5f9; padding:12px; border-radius:8px;">
+          <strong style="color:#1a2b49; font-size:14px;">Sign of the Studio (Shared Communication Reciprocity):</strong>
+          <p style="font-size:13px; margin-top:4px;">Practice signing <strong>"Cell / Célula"</strong> together with your studio peers (form a "C" shape with your dominant hand and move it smoothly forward) so communication access is shared by everyone.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Footer Wellness Bar -->
+    <div class="footer-bar">
+      <button class="secondary-btn" onclick="openModal('breakModal')">⏸️ Movement Break Available (2 min)</button>
+      <span style="color:#1a2b49; font-weight:bold;">"Take your time. Learning is a process." (Puedes tomarte tu tiempo.)</span>
+    </div>
+
+  </div>
+</div>
+
+<!-- Modal 1: Movement Break -->
+<div class="modal-backdrop" id="breakModal">
+  <div class="modal-card">
+    <h3>Movement Break (2 Minutes)</h3>
+    <p style="font-size:14px; margin:8px 0;">Your lesson timer is paused. Stand up, stretch your arms overhead for 10 seconds, and take three slow breaths before resuming.</p>
+    <div style="text-align:right;">
+      <button class="primary-btn" onclick="closeModal('breakModal')">Resume When Ready</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal 2: Lundy Influence Ticket -->
+<div class="modal-backdrop" id="lundyModal">
+  <div class="modal-card">
+    <h3>Lundy Influence Ticket (Student Voice Governance)</h3>
+    <p style="font-size:14px; color:#4b5563;">Flag unclear translations, sensory overload, or accessibility barriers directly to the Youth-Educator Ethics Committee.</p>
+    <select>
+      <option>Unclear Spanish/English translation</option>
+      <option>Too much text / visual overload</option>
+      <option>Audio speed or voice clarity adjustment</option>
+      <option>Studio accessibility suggestion</option>
+    </select>
+    <textarea rows="3" placeholder="Type or dictate your feedback here..."></textarea>
+    <div style="display:flex; justify-content:flex-end; gap:8px;">
+      <button class="secondary-btn" onclick="closeModal('lundyModal')">Cancel</button>
+      <button class="primary-btn" onclick="submitLundy()">Submit Ticket</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal 3: 20-Minute Screen-Down Transition Preview -->
+<div class="modal-backdrop" id="screenDownModal">
+  <div class="modal-card">
+    <h3>20:00 Relational Screen-Down Transition</h3>
+    <p style="font-size:14px; margin-top:6px;">The 20-minute theoretical sprint is complete. Tablets enter standby mode as students transition into <strong>hands-on, human-facilitated studio inquiry</strong>:</p>
+    <ul style="margin:10px 0 14px 20px; font-size:14px;">
+      <li>Build a physical 3D plant or animal cell model using tactile studio materials.</li>
+      <li>Explain 3 cell structures in Spanish, English, or sign language to your studio group and teacher.</li>
+    </ul>
+    <div style="text-align:right;">
+      <button class="primary-btn" onclick="closeModal('screenDownModal')">Return to Tablet View</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  var organelles = {
+    nucleus: {
+      esTitle: "Núcleo",
+      enTitle: "Nucleus",
+      esDesc: "Controla las actividades de la célula y guarda el ADN.",
+      enDesc: "Controls cell activities and holds DNA.",
+      type: "Found in: Both Animal and Plant Cells (Célula Animal y Vegetal)"
+    },
+    membrane: {
+      esTitle: "Membrana celular",
+      enTitle: "Cell membrane",
+      esDesc: "Capa flexible que controla lo que entra y sale de la célula.",
+      enDesc: "Flexible outer boundary that controls what enters and leaves the cell.",
+      type: "Found in: Both Animal and Plant Cells (Célula Animal y Vegetal)"
+    },
+    cytoplasm: {
+      esTitle: "Citoplasma",
+      enTitle: "Cytoplasm",
+      esDesc: "Líquido gelatinoso que llena la célula y sostiene sus partes.",
+      enDesc: "Jelly-like fluid that fills the cell and holds structures in place.",
+      type: "Found in: Both Animal and Plant Cells (Célula Animal y Vegetal)"
+    },
+    mitochondria: {
+      esTitle: "Mitocondrias",
+      enTitle: "Mitochondria",
+      esDesc: "Produce la energía que la célula necesita para funcionar.",
+      enDesc: "Produces energy so the cell can do its work.",
+      type: "Found in: Both Animal and Plant Cells (Célula Animal y Vegetal)"
+    },
+    cellwall: {
+      esTitle: "Pared celular",
+      enTitle: "Cell wall",
+      esDesc: "Capa exterior rígida que da forma y soporte a las plantas.",
+      enDesc: "Rigid outer layer that gives plant cells shape and support.",
+      type: "Found in: Plant Cell Only (Solo en Célula Vegetal)"
+    },
+    chloroplast: {
+      esTitle: "Cloroplasto",
+      enTitle: "Chloroplast",
+      esDesc: "Usa la luz del sol para producir alimento para la planta.",
+      enDesc: "Uses sunlight to make food for the plant.",
+      type: "Found in: Plant Cell Only (Solo en Célula Vegetal)"
+    },
+    vacuole: {
+      esTitle: "Vacuola central",
+      enTitle: "Large central vacuole",
+      esDesc: "Almacena agua y nutrientes para mantener firme a la planta.",
+      enDesc: "Stores water and nutrients for the cell.",
+      type: "Found in: Large in Plant Cell (Grande en Célula Vegetal)"
+    }
+  };
+
+  var questions = [
+    {
+      qEs: "¿Qué es una célula?",
+      qEn: "What is a cell?",
+      options: [
+        "La unidad básica de la vida (The basic unit of life)",
+        "Un tipo de alimento (A type of food)",
+        "Un órgano del cuerpo (An organ of the body)"
+      ],
+      correct: 0,
+      fbCorrect: "Correct! (¡Excelente!) A cell is the basic unit of life that makes up all living things.",
+      fbWrong: "Not quite—remember that all living things are made up of cells, the basic unit of life."
+    },
+    {
+      qEs: "¿Qué parte produce energía para la célula?",
+      qEn: "Which part produces energy for the cell?",
+      options: [
+        "La pared celular (Cell wall)",
+        "Las mitocondrias (Mitochondria)",
+        "La vacuola (Vacuole)"
+      ],
+      correct: 1,
+      fbCorrect: "Correct! (¡Muy bien!) Mitochondria produce energy so the cell can work.",
+      fbWrong: "Try again—tap the orange oval structures labeled Mitochondria (Mitocondrias)."
+    },
+    {
+      qEs: "¿Qué estructuras tiene una célula vegetal que NO tiene una célula animal?",
+      qEn: "Which structures does a plant cell have that an animal cell lacks?",
+      options: [
+        "Núcleo (Nucleus)",
+        "Citoplasma (Cytoplasm)",
+        "Cloroplasto y pared celular (Chloroplast and cell wall)"
+      ],
+      correct: 2,
+      fbCorrect: "Correct! (¡Fantástico!) Plant cells have chloroplasts and a rigid cell wall.",
+      fbWrong: "Check the diagram on the right: plant cells have a cell wall and green chloroplasts."
+    }
+  ];
+
+  var selectedOrgKey = "nucleus";
+  var currentQ = 0;
+  var selectedOption = null;
+  var bilingualMode = true;
+  var speechRate = 1.0;
+
+  var pillContainer = document.getElementById("vocabPills");
+  var keys = Object.keys(organelles);
+  for (var i = 0; i < keys.length; i++) {
+    (function(key) {
+      var btn = document.createElement("button");
+      btn.className = "vocab-pill" + (key === selectedOrgKey ? " active" : "");
+      btn.textContent = organelles[key].esTitle + " / " + organelles[key].enTitle;
+      btn.setAttribute("data-key", key);
+      btn.onclick = function() { selectOrganelle(key); };
+      pillContainer.appendChild(btn);
+    })(keys[i]);
+  }
+
+  var shapes = document.querySelectorAll(".organelle");
+  for (var j = 0; j < shapes.length; j++) {
+    shapes[j].addEventListener("click", function() {
+      selectOrganelle(this.getAttribute("data-key"));
+    });
+  }
+
+  function selectOrganelle(key) {
+    selectedOrgKey = key;
+    var item = organelles[key];
+    document.getElementById("orgTitle").textContent = bilingualMode
+      ? (item.esTitle + " / " + item.enTitle)
+      : item.enTitle;
+    document.getElementById("orgDesc").innerHTML = bilingualMode
+      ? ("<strong>Español:</strong> " + item.esDesc + "<br><strong>English:</strong> " + item.enDesc)
+      : ("<strong>English:</strong> " + item.enDesc);
+    document.getElementById("orgType").textContent = item.type;
+
+    var pills = document.querySelectorAll(".vocab-pill");
+    for (var i = 0; i < pills.length; i++) {
+      pills[i].classList.toggle("active", pills[i].getAttribute("data-key") === key);
+    }
+    var orgs = document.querySelectorAll(".organelle");
+    for (var j = 0; j < orgs.length; j++) {
+      orgs[j].classList.toggle("selected", orgs[j].getAttribute("data-key") === key);
+    }
+  }
+
+  function renderQuestion() {
+    var q = questions[currentQ];
+    selectedOption = null;
+    document.getElementById("qCounter").textContent = "Question " + (currentQ + 1) + " of " + questions.length;
+    var pct = Math.round(((currentQ + 1) / questions.length) * 100);
+    document.getElementById("qPercent").textContent = pct + "%";
+    document.getElementById("progressFill").style.width = pct + "%";
+    document.getElementById("questionText").textContent = bilingualMode
+      ? (q.qEs + " (" + q.qEn + ")")
+      : q.qEn;
+
+    var box = document.getElementById("optionsContainer");
+    box.innerHTML = "";
+    for (var i = 0; i < q.options.length; i++) {
+      (function(idx) {
+        var btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.textContent = q.options[idx];
+        btn.onclick = function() {
+          selectedOption = idx;
+          var allBtns = document.querySelectorAll(".option-btn");
+          for (var k = 0; k < allBtns.length; k++) {
+            allBtns[k].classList.remove("selected", "correct", "incorrect");
+            if (k === idx) allBtns[k].classList.add("selected");
+          }
+        };
+        box.appendChild(btn);
+      })(i);
+    }
+    document.getElementById("feedbackBox").style.display = "none";
+    document.getElementById("nextQBtn").style.display = "none";
+  }
+
+  function checkAnswer() {
+    var fb = document.getElementById("feedbackBox");
+    if (selectedOption === null) {
+      fb.style.display = "block";
+      fb.style.backgroundColor = "#fef3c7";
+      fb.textContent = "Please select an option or use the Spanish microphone button to respond.";
+      return;
+    }
+    var q = questions[currentQ];
+    var buttons = document.querySelectorAll(".option-btn");
+    fb.style.display = "block";
+
+    if (selectedOption === q.correct) {
+      buttons[selectedOption].classList.add("correct");
+      fb.style.backgroundColor = "#d1fae5";
+      fb.textContent = q.fbCorrect;
+      if (currentQ < questions.length - 1) {
+        document.getElementById("nextQBtn").style.display = "inline-block";
+      }
+    } else {
+      buttons[selectedOption].classList.add("incorrect");
+      fb.style.backgroundColor = "#fee2e2";
+      fb.textContent = q.fbWrong;
+    }
+  }
+
+  function nextQuestion() {
+    if (currentQ < questions.length - 1) {
+      currentQ++;
+      renderQuestion();
+    }
+  }
+
+  function simulateVoiceAnswer() {
+    var fb = document.getElementById("feedbackBox");
+    fb.style.display = "block";
+    fb.style.backgroundColor = "#e0e7ff";
+    fb.textContent = "Listening in Spanish (10s ephemeral on-device buffer)... Oral explanation saved to Leo's portfolio!";
+  }
+
+  // Bilingual Speech Synthesis: Speaks Spanish first, then English when Bilingual Mode is active
+  function speakBilingual(esText, enText) {
+    if (!("speechSynthesis" in window)) return;
+    window.speechSynthesis.cancel();
+
+    if (bilingualMode && esText) {
+      var utterEs = new SpeechSynthesisUtterance(esText);
+      utterEs.lang = "es-ES";
+      utterEs.rate = speechRate;
+      window.speechSynthesis.speak(utterEs);
+    }
+
+    if (enText) {
+      var utterEn = new SpeechSynthesisUtterance(enText);
+      utterEn.lang = "en-US";
+      utterEn.rate = speechRate;
+      window.speechSynthesis.speak(utterEn);
+    }
+  }
+
+  function speakGuidingQuestion() {
+    speakBilingual(
+      "La célula es la unidad básica de la vida. Todos los seres vivos están formados por células.",
+      "A cell is the basic unit of life. All living things are made up of cells."
+    );
+  }
+
+  function speakSelectedOrganelle() {
+    var item = organelles[selectedOrgKey];
+    speakBilingual(
+      item.esTitle + ". " + item.esDesc,
+      item.enTitle + ". " + item.enDesc
+    );
+  }
+
+  function speakQuestion() {
+    var q = questions[currentQ];
+    speakBilingual(q.qEs, q.qEn);
+  }
+
+  function toggleLanguage() {
+    bilingualMode = !bilingualMode;
+    document.getElementById("langBtn").textContent = bilingualMode
+      ? "Mode: Bilingual (Español + English)"
+      : "Mode: English Only";
+    document.getElementById("btnSpeakGuide").textContent = bilingualMode ? "🔊 Listen (ES + EN)" : "🔊 Listen (EN)";
+    document.getElementById("btnSpeakOrg").textContent = bilingualMode ? "🔊 Listen to Structure (ES + EN)" : "🔊 Listen to Structure (EN)";
+    document.getElementById("btnSpeakQ").textContent = bilingualMode ? "🔊 Read Question (ES + EN)" : "🔊 Read Question (EN)";
+
+    document.getElementById("guidingBox").innerHTML = bilingualMode
+      ? "<strong>Guiding Question / Pregunta guía: What is a cell? (¿Qué es una célula?)</strong><br><span><strong>Español:</strong> La célula es la unidad básica de la vida. Todos los seres vivos están formados por células.</span><br><span><strong>English:</strong> A cell is the basic unit of life. All living things are made up of cells.</span>"
+      : "<strong>Guiding Question: What is a cell?</strong><br><span><strong>English:</strong> A cell is the basic unit of life. All living things are made up of cells.</span>";
+
+    selectOrganelle(selectedOrgKey);
+    renderQuestion();
+  }
+
+  function toggleFontSize() {
+    document.body.classList.toggle("large-text");
+    var isLarge = document.body.classList.contains("large-text");
+    document.getElementById("fontBtn").textContent = isLarge ? "Aa Text Size: Large" : "Aa Text Size: Normal";
+  }
+
+  function cycleSpeed() {
+    speechRate = speechRate === 1.0 ? 0.75 : (speechRate === 0.75 ? 1.25 : 1.0);
+    document.getElementById("speedBtn").textContent = "Audio Speed: " + speechRate + "x";
+  }
+
+  function openModal(id) { document.getElementById(id).style.display = "flex"; }
+  function closeModal(id) { document.getElementById(id).style.display = "none"; }
+
+  function submitLundy() {
+    closeModal("lundyModal");
+    alert("Lundy Influence Ticket submitted to the Youth-Educator Ethics Committee.");
+  }
+
+  var ephemSec = 10;
+  setInterval(function() {
+    ephemSec = ephemSec > 1 ? ephemSec - 1 : 10;
+    document.getElementById("secCounter").textContent = ephemSec;
+  }, 1000);
+
+  selectOrganelle("nucleus");
+  renderQuestion();
+</script>
+</body>
+</html>
+
+```
